@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de Proyectos - Práctica DAW JS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>Board Manager DAW</h1>
+    <task-badge id="global-badge" count="0"></task-badge>
+  </header>
+
+  <div class="form-container">
+    <form id="new-task-form" class="form-group">
+      <input type="text" id="task-title-input" placeholder="Título de la tarea..." required>
+      <input type="text" id="task-desc-input" placeholder="Descripción..." required>
+      <select id="task-status-select">
+        <option value="todo">Por hacer</option>
+        <option value="in-progress">En proceso</option>
+        <option value="done">Completado</option>
+      </select>
+      <button type="submit" class="btn-primary">Añadir Tarea</button>
+    </form>
+  </div>
+
+  <main class="board" id="board">
+    <section class="column" data-status="todo">
+      <div class="column-header">
+        <h2>📋 Por hacer</h2>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="column-content" id="todo-list"></div>
+    </section>
+
+    <section class="column" data-status="in-progress">
+      <div class="column-header">
+        <h2>⚙️ En proceso</h2>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="column-content" id="in-progress-list"></div>
+    </section>
+
+    <section class="column" data-status="done">
+      <div class="column-header">
+        <h2>✅ Completado</h2>
+        <span class="toggle-icon">▼</span>
+      </div>
+      <div class="column-content" id="done-list"></div>
+    </section>
+  </main>
+
+  <template id="task-card-template">
+    <article class="task-card" data-task-id="">
+      <h3 class="task-title"></h3>
+      <p class="task-desc"></p>
+      <div class="actions">
+        <select class="task-status-select">
+          <option value="todo">Por hacer</option>
+          <option value="in-progress">En proceso</option>
+          <option value="done">Completado</option>
+        </select>
+        <button class="btn-up">▲</button>
+        <button class="btn-down">▼</button>
+        <button class="btn-delete">Eliminar</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
